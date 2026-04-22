@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Modern Weather</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+    <div class="container-main">
+        <div class="glass-card mb-6 shadow-xl">
+            <h1 class="text-2xl font-bold mb-4 text-center">SkyCast Weather</h1>
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city (e.g. Tokyo)" 
+                    class="input-field">
+                <button id="searchBtn" class="btn-primary">Search</button>
+            </div>
+            <button id="geoBtn" class="geo-link">Use Current Location</button>
+        </div>
+
+        <div id="loader" class="hidden text-center py-10">
+            <div class="spinner mx-auto"></div>
+            <p class="mt-2 text-white">Fetching skies...</p>
+        </div>
+
+        <div id="errorMsg" class="hidden error-banner">
+            Location not found. Please try again.
+        </div>
+
+        <div id="weatherResult" class="hidden glass-card p-8 shadow-2xl text-center">
+            <h2 id="cityName" class="text-3xl font-bold">---</h2>
+            <p id="dateTime" class="text-white/70 text-sm mb-4">---</p>
+            
+            <div class="flex justify-center items-center my-6">
+                <img id="weatherIcon" src="" alt="Icon" class="w-24 h-24">
+                <div class="text-left">
+                    <span id="temp" class="text-6xl font-extrabold">--°C</span>
+                    <p id="condition" class="text-xl capitalize">--</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span>Feels Like</span>
+                    <p id="feelsLike">--°C</p>
+                </div>
+                <div class="stat-item">
+                    <span>Humidity</span>
+                    <p id="humidity">--%</p>
+                </div>
+                <div class="stat-item">
+                    <span>Wind Speed</span>
+                    <p id="windSpeed">-- km/h</p>
+                </div>
+                <div class="stat-item">
+                    <span>Pressure</span>
+                    <p id="pressure">-- hPa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
